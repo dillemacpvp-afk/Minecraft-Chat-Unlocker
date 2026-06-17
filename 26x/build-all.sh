@@ -7,7 +7,9 @@ set -euo pipefail
 # Minecraft 26.1+ is unobfuscated: no yarn/mappings, no remapping.
 BUILDS=(
   "26.1"
+  "26.1.1"
   "26.1.2"
+  "26.2"
 )
 
 mkdir -p dist

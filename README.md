@@ -32,7 +32,9 @@ Each Minecraft version needs its own build (mixins are remapped per version).
 | 1.21.10   | ✅ |
 | 1.21.11   | ✅ |
 | 26.1      | ✅ (unobfuscated build, see `26x/`) |
+| 26.1.1    | ✅ (unobfuscated build, see `26x/`) |
 | 26.1.2    | ✅ (unobfuscated build, see `26x/`) |
+| 26.2      | ✅ (unobfuscated build, see `26x/`) |
 
 > Requires **Fabric Loader**. Fabric API is **not** required.
 > This is a Fabric mod — it does not run on Forge/NeoForge.
