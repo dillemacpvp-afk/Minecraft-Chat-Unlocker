@@ -8,7 +8,9 @@ This message comes from the multiplayer-chat privilege attached to your Microsof
 
 ## What it does
 
-Minecraft decides whether chat is allowed through `MinecraftClient.getChatRestriction()`, which returns a `ChatRestriction` enum. When chat is blocked by your account it returns `DISABLED_BY_PROFILE`. This mod injects a single mixin that forces it to always return `ENABLED`, which restores both **sending** (chat + commands) and **viewing** incoming messages.
+On **1.20.1–1.21.11**, Minecraft decides whether chat is allowed through `MinecraftClient.getChatRestriction()`, which returns a `ChatRestriction` enum. When chat is blocked by your account it returns `DISABLED_BY_PROFILE`. This mod injects a single mixin that forces it to always return `ENABLED`, which restores both **sending** (chat + commands) and **viewing** incoming messages.
+
+On **26.x** the API was redesigned: `Minecraft.computeChatAbilities()` returns a `ChatAbilities` object. The mod's 26.x mixin forces it to return `ChatAbilities.NO_RESTRICTIONS`, achieving the same result. Because Minecraft 26.1+ ships **unobfuscated**, the 26.x build uses Mojang's real class names directly with no mappings/remapping — see the [`26x/`](26x/) project.
 
 ## What it does NOT do
 
@@ -29,6 +31,8 @@ Each Minecraft version needs its own build (mixins are remapped per version).
 | 1.21.5    | ✅ |
 | 1.21.10   | ✅ |
 | 1.21.11   | ✅ |
+| 26.1      | ✅ (unobfuscated build, see `26x/`) |
+| 26.1.2    | ✅ (unobfuscated build, see `26x/`) |
 
 > Requires **Fabric Loader**. Fabric API is **not** required.
 > This is a Fabric mod — it does not run on Forge/NeoForge.
@@ -53,6 +57,20 @@ Artifacts are written to `dist/chat-unlocker-<version>.jar`.
 Notes:
 - 1.21.10 and 1.21.11 require **Loom 1.11** (and Gradle 8.14, already configured in the wrapper); older versions build fine with Loom 1.9. `build-all.sh` selects the right Loom per version automatically.
 - Compiled targeting **Java 17** so a single class format runs on both the Java 17 (1.20.x) and Java 21 (1.21.x) runtimes.
+
+### 26.x (unobfuscated)
+
+Minecraft 26.1+ is shipped **unobfuscated**, so Fabric discontinued Yarn for it and mods reference Mojang's real names directly with no remapping. This needs a different toolchain, so it lives in its own [`26x/`](26x/) project:
+
+- **Loom 1.15** + **Gradle 9.4.0** + **JDK 25**
+- Loom plugin id is `net.fabricmc.fabric-loom` (not `fabric-loom`), the `mappings` dependency is removed, deps use plain `implementation`/`compileOnly`, and `jar` replaces `remapJar`.
+
+```bash
+cd 26x
+JAVA_HOME=/path/to/jdk-25 ./build-all.sh
+```
+
+Artifacts are written to `26x/dist/chat-unlocker-<version>.jar`.
 
 ## License
 

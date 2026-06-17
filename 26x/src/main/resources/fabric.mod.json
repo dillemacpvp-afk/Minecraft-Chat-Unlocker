@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "chat-unlocker",
+  "version": "${version}",
+  "name": "Chat Unlocker",
+  "description": "Re-enables chat and commands when blocked client-side by Microsoft account settings.",
+  "authors": ["dillemacpvp"],
+  "contact": {
+    "homepage": "https://github.com/dillemacpvp-afk/Minecraft-Chat-Unlocker",
+    "sources": "https://github.com/dillemacpvp-afk/Minecraft-Chat-Unlocker"
+  },
+  "license": "MIT",
+  "environment": "client",
+  "mixins": [
+    "chat-unlocker.mixins.json"
+  ],
+  "entrypoints": {
+    "client": ["com.example.chatunlocker.ChatUnlockerClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "${mc_version}",
+    "java": ">=21"
+  }
+}
